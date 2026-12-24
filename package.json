@@ -1,0 +1,14 @@
+{
+  "name": "ambient-status",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm, brutalist status board for a vertical second monitor.",
+  "bin": { "focus": "focus.mjs" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "ical.js": "^2.2.1" }
+}

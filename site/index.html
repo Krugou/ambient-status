@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calm, brutalist status board for a vertical second monitor.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://services.swpc.noaa.gov https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Ambient Status</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230A0A0A' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23E6E3DA' d='M3 3h10v2H3zM3 7h7v2H3zM3 11h4v2H3z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="screen">
+    <h1 class="sr">Ambient Status</h1>
+    <header>
+      <p id="clock">--:--</p>
+      <p id="date"></p>
+      <p id="left" class="work-only"></p>
+      <p id="bar" class="work-only"><span id="cells" aria-hidden="true"></span> <span id="percent"></span></p>
+    </header>
+
+    <section id="over"><p id="over-a"></p><p id="over-b">GO OUTSIDE</p></section>
+
+    <section class="box work-only" id="focus">
+      <h2>FOCUS</h2>
+      <p id="focus-now"></p>
+      <p id="focus-next"></p>
+    </section>
+
+    <section class="box work-only" id="calendar">
+      <h2>TODAY</h2>
+      <ol id="events"></ol>
+    </section>
+
+    <section class="box work-only" id="health">
+      <h2>SYSTEMS</h2>
+      <dl id="systems"></dl>
+    </section>
+
+    <section class="box" id="outside">
+      <h2 id="outside-title">OUTSIDE</h2>
+      <dl id="weather"></dl>
+    </section>
+
+    <footer>
+      <button data-key="f">[F] FOCUS</button>
+      <button data-key="x">[X] DONE</button>
+      <button data-key="e">[E] EVENTS</button>
+      <button data-key="s">[S] SETTINGS</button>
+      <button data-key="c">[C] CRT</button>
+      <button data-key="d" id="peek">[D] SHOW DAY</button>
+    </footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <h2 id="editor-title"></h2>
+    <p id="editor-help"></p>
+    <textarea id="editor-text" spellcheck="false" aria-labelledby="editor-title" aria-describedby="editor-help"></textarea>
+    <p id="editor-error" role="alert"></p>
+    <div>
+      <button id="save"></button>
+      <button id="cancel">[ESC] CANCEL</button>
+    </div>
+  </dialog>
+</body>
+</html>
